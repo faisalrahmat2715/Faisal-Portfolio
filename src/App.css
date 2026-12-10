@@ -1,0 +1,110 @@
+
+@import "tailwindcss";
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #050816;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #0891b2;
+  color: white;
+}
+
+/* Liquid glass cards */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.025)
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.16),
+    0 12px 40px rgba(0,0,0,.25);
+  border-radius: 24px;
+  transition: all .35s ease;
+}
+
+.liquid-glass:hover {
+  border-color: rgba(103,232,249,.45);
+  box-shadow: 0 15px 45px rgba(34,211,238,.12);
+  transform: translateY(-5px);
+}
+
+/* Glass navigation */
+.glass-navbar {
+  background: rgba(15,23,42,.65);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 8px 32px rgba(0,0,0,.25);
+  border-radius: 50px;
+}
+
+/* Glass buttons */
+.glass-button {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50px;
+  padding: 13px 25px;
+  transition: all .3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(34,211,238,.16);
+  border-color: rgba(34,211,238,.65);
+  box-shadow: 0 0 25px rgba(34,211,238,.18);
+}
+
+/* Background effects */
+.glass-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .25;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass-cyan {
+  background: #06b6d4;
+}
+
+.glass-purple {
+  background: #8b5cf6;
+}
+
+.glass-heading {
+  background: linear-gradient(120deg,#fff,#a5f3fc,#c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
