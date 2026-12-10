@@ -100,3 +100,132 @@ body {
     transform: translateY(-10px);
   }
 }
+
+/* HERO SECTION */
+.hero-section {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  padding: 70px 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  margin-bottom: 45px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50px;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(15px);
+  color: #dbeafe;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22d3ee;
+}
+
+.hero-intro {
+  color: #22d3ee;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+
+.hero-text h1 {
+  font-size: clamp(48px, 7vw, 85px);
+  font-weight: 800;
+  color: white;
+  margin: 20px 0;
+}
+
+.hero-text h2 {
+  font-size: 28px;
+  color: #a5b4fc;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  max-width: 600px;
+  color: #a1a1aa;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.hero-image-container {
+  flex: 0 0 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-frame {
+  width: 320px;
+  height: 380px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 30px;
+  border: 2px solid rgba(34,211,238,.45);
+  box-shadow: 0 0 45px rgba(34,211,238,.2);
+  animation: profileFloat 4s ease-in-out infinite;
+}
+
+@keyframes profileFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-image-container {
+    flex-basis: auto;
+  }
+
+  .profile-frame {
+    width: 230px;
+    height: 270px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    margin-bottom: 25px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-description {
+    margin: auto;
+  }
+}
