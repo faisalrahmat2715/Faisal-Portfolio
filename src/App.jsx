@@ -74,12 +74,7 @@ const skillGroups = [
     icon: <BrainCircuit size={22} />,
     description:
       "Exploring intelligent systems, data analysis, and machine learning concepts.",
-    skills: [
-      "ML Fundamentals",
-      "Pandas",
-      "NumPy",
-      "Scikit-learn",
-    ],
+    skills: ["ML Fundamentals", "Pandas", "NumPy", "Scikit-learn"],
   },
   {
     number: "03",
@@ -88,12 +83,7 @@ const skillGroups = [
     icon: <Globe size={22} />,
     description:
       "Creating modern, responsive, and interactive web experiences.",
-    skills: [
-      "HTML",
-      "CSS",
-      "React",
-      "Tailwind CSS",
-    ],
+    skills: ["HTML", "CSS", "React", "Tailwind CSS"],
   },
   {
     number: "04",
@@ -102,13 +92,19 @@ const skillGroups = [
     icon: <Sparkles size={22} />,
     description:
       "Using development tools to build, manage, and test projects.",
-    skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Streamlit",
-    ],
+    skills: ["Git", "GitHub", "VS Code", "Streamlit"],
   },
+];
+
+/* NAVIGATION DATA */
+
+const navItems = [
+  ["Home", "#home"],
+  ["About", "#about"],
+  ["Skills", "#skills"],
+  ["Projects", "#projects"],
+  ["Education", "#education"],
+  ["Contact", "#contact"],
 ];
 
 /* ANIMATION SETTINGS */
@@ -419,7 +415,6 @@ function TypingText() {
   return (
     <div className="typing-container">
       <span className="typing-label">I'M INTERESTED IN</span>
-
       <div className="typing-text">
         {text}
         <span className="typing-cursor">|</span>
@@ -495,6 +490,7 @@ function BackToTop() {
 
   return (
     <button
+      type="button"
       className="floating-back-top"
       onClick={() =>
         window.scrollTo({
@@ -578,14 +574,11 @@ function SkillsSection() {
       id="skills"
     >
       <div className="section-container">
-
         <SectionHeading
           eyebrow="02 / MY SKILLS"
           title="My technical arsenal."
           description="Technologies and tools I'm exploring, learning, and using to build meaningful projects."
         />
-
-        {/* SKILLS INTRO */}
 
         <motion.div
           className="skills-intro"
@@ -619,8 +612,6 @@ function SkillsSection() {
           </div>
         </motion.div>
 
-        {/* CATEGORY FILTERS */}
-
         <div className="skills-filters">
           {filters.map((filter) => (
             <button
@@ -634,15 +625,11 @@ function SkillsSection() {
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
             >
-              {filter === "All" && (
-                <Sparkles size={15} />
-              )}
+              {filter === "All" && <Sparkles size={15} />}
               {filter}
             </button>
           ))}
         </div>
-
-        {/* PROJECT-STYLE SKILL CARDS */}
 
         <motion.div
           layout
@@ -657,9 +644,6 @@ function SkillsSection() {
               <div className="project-showcase-spotlight" />
 
               <div className="project-showcase-content">
-
-                {/* CARD TOP */}
-
                 <div className="project-showcase-top">
                   <span className="project-showcase-number">
                     {group.number}
@@ -670,45 +654,30 @@ function SkillsSection() {
                   </div>
                 </div>
 
-                {/* CATEGORY */}
-
                 <span className="project-showcase-category">
                   {group.category}
                 </span>
 
-                {/* TITLE */}
-
                 <h3>{group.title}</h3>
-
-                {/* DESCRIPTION */}
 
                 <p className="project-showcase-description">
                   {group.description}
                 </p>
 
-                {/* TECHNOLOGY TAGS */}
-
                 <div className="project-showcase-tech">
                   {group.skills.map((skill) => (
-                    <span key={skill}>
-                      {skill}
-                    </span>
+                    <span key={skill}>{skill}</span>
                   ))}
                 </div>
-
-                {/* BOTTOM LABEL */}
 
                 <div className="project-showcase-link skill-card-footer">
                   <span>CONTINUOUS LEARNING</span>
                   <ArrowUpRight size={17} />
                 </div>
-
               </div>
             </ProjectTiltCard>
           ))}
         </motion.div>
-
-        {/* BOTTOM MESSAGE */}
 
         <motion.div
           className="skills-bottom"
@@ -725,7 +694,6 @@ function SkillsSection() {
 
           <span className="skills-bottom-line" />
         </motion.div>
-
       </div>
     </section>
   );
@@ -766,19 +734,45 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const navItems = [
-    ["Home", "#home"],
-    ["About", "#about"],
-    ["Skills", "#skills"],
-    ["Projects", "#projects"],
-    ["Education", "#education"],
-    ["Contact", "#contact"],
-  ];
+  /* CLOSE MENU WITH ESCAPE KEY */
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  /* LOCK PAGE SCROLL WHEN MOBILE MENU IS OPEN */
+
+  useEffect(() => {
+    if (menuOpen && window.innerWidth <= 768) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleNavigation = (sectionId) => {
+    setActiveSection(sectionId);
+    closeMenu();
+  };
+
   return (
-    <div className="portfolio">
+    <div className={`portfolio ${menuOpen ? "menu-is-open" : ""}`}>
       <ScrollProgress />
       <BackToTop />
       <ScrollReveal />
@@ -791,71 +785,77 @@ function App() {
         <a
           className="logo"
           href="#home"
-          onClick={() => {
-            closeMenu();
-            setActiveSection("home");
-          }}
+          onClick={() => handleNavigation("home")}
         >
-          FAISAL<span>.</span>
+          FAISALRAHMAT<span>.</span>
         </a>
 
         <nav
-          className={
-            menuOpen ? "nav-links active" : "nav-links"
-          }
+          id="primary-navigation"
+          className={`nav-links ${menuOpen ? "active" : ""}`}
+          aria-label="Main navigation"
         >
+          <div className="mobile-menu-heading">
+            <span>EXPLORE</span>
+            <span className="mobile-menu-line" />
+          </div>
+
           {navItems.map(([label, href], index) => {
             const sectionId = href.replace("#", "");
 
             return (
-              <motion.a
+              <a
                 key={label}
                 href={href}
-                className={
+                className={`mobile-nav-button ${
                   activeSection === sectionId ? "active" : ""
-                }
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.35,
-                  delay: menuOpen ? index * 0.07 : 0,
-                }}
-                onClick={() => {
-                  closeMenu();
-                  setActiveSection(sectionId);
-                }}
+                }`}
+                onClick={() => handleNavigation(sectionId)}
+                style={{ "--menu-index": index }}
               >
-                {label}
-              </motion.a>
+                <span className="mobile-nav-number">
+                  0{index + 1}
+                </span>
+
+                <span className="mobile-nav-label">
+                  {label}
+                </span>
+
+                <ArrowUpRight
+                  className="mobile-nav-arrow"
+                  size={18}
+                />
+              </a>
             );
           })}
 
-          <MagneticButton
-            className="nav-contact"
+          <a
             href={EMAIL_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            className="mobile-contact-button"
             onClick={closeMenu}
           >
-            Let's Talk <ArrowUpRight size={15} />
-          </MagneticButton>
+            <Mail size={17} />
+            Let's Talk
+            <ArrowUpRight size={17} />
+          </a>
+
+          <div className="mobile-menu-footer">
+            <span>FAISAL RAHMAT</span>
+            <span>CREATIVE DEVELOPER</span>
+          </div>
         </nav>
 
         <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={
-            menuOpen
-              ? "Close navigation"
-              : "Open navigation"
-          }
+          type="button"
+          className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
+          onClick={() => setMenuOpen((previous) => !previous)}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
         >
-          {menuOpen ? (
-            <X size={26} />
-          ) : (
-            <Menu size={26} />
-          )}
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </header>
 
@@ -1139,9 +1139,7 @@ function App() {
 
                   <div className="project-showcase-tech">
                     {project.tech.map((technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
+                      <span key={technology}>{technology}</span>
                     ))}
                   </div>
 
@@ -1185,9 +1183,7 @@ function App() {
               </div>
 
               <div>
-                <span className="eyebrow">
-                  UNDERGRADUATE
-                </span>
+                <span className="eyebrow">UNDERGRADUATE</span>
 
                 <h3>Bachelor of Technology</h3>
 
@@ -1214,9 +1210,7 @@ function App() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="eyebrow">
-              05 / GET IN TOUCH
-            </span>
+            <span className="eyebrow">05 / GET IN TOUCH</span>
 
             <h2>
               Have an idea?
@@ -1277,7 +1271,7 @@ function App() {
 
       <footer className="footer">
         <a className="logo" href="#home">
-          FAISAL<span>.</span>
+          FAISALRAHMAT<span>.</span>
         </a>
 
         <p>Designed & built by Faisal Rahmat.</p>
